@@ -7,7 +7,7 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
 
   return {
-    base: './', // 👈 ESSA LINHA RESOLVE
+    base: '/', // 👈 ALTERA PRA ISSO (melhor pra Vercel)
 
     plugins: [react(), tailwindcss()],
     define: {
@@ -17,9 +17,6 @@ export default defineConfig(({ mode }) => {
       alias: {
         '@': path.resolve(__dirname, 'src'),
       },
-    },
-    server: {
-      hmr: process.env.DISABLE_HMR !== 'true',
     },
   }
 })
